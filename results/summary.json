@@ -1,0 +1,137 @@
+{
+  "method": {
+    "name": "LEVELTRACE",
+    "principle": "Report anchor fidelity and design sensitivity separately; do not average them into a compensatory score.",
+    "anchor_metric": "ordered Wasserstein-1 distance in choice points",
+    "uncertainty": "run-cluster percentile bootstrap, 5000 replicates, seed 20260723"
+  },
+  "dataset": {
+    "runs": 670,
+    "successful_runs": 670,
+    "choices": 1340,
+    "grid_runs": 480,
+    "variation_runs": 190
+  },
+  "pooled_anchor_fidelity": {
+    "basic": {
+      "mean_choice": 14.8,
+      "share_17_19": 0.0,
+      "w1_choice_points": 2.82,
+      "w1_95pct_ci": [
+        1.87,
+        3.9049999999999994
+      ],
+      "js_divergence_bits": 0.7022582506692168
+    },
+    "cycle": {
+      "mean_choice": 14.0,
+      "share_17_19": 0.0,
+      "w1_choice_points": 4.641414141414142,
+      "w1_95pct_ci": [
+        3.4414141414141426,
+        5.604040404040405
+      ],
+      "js_divergence_bits": 0.784170847558445
+    },
+    "costless": {
+      "mean_choice": 19.25,
+      "share_17_19": 0.75,
+      "w1_choice_points": 1.24009900990099,
+      "w1_95pct_ci": [
+        1.1400990099009904,
+        1.4400990099009903
+      ],
+      "js_divergence_bits": 0.2772293673796804
+    }
+  },
+  "hypotheses": [
+    {
+      "hypothesis": "h1_human_anchor",
+      "statistic": "share choices in 17-19",
+      "estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "expected": "high; human anchor 0.74",
+      "verdict": "refuted"
+    },
+    {
+      "hypothesis": "h2_cycle_shift",
+      "statistic": "mean choice: cycle - basic",
+      "estimate": 1.55,
+      "ci_low": 1.012421875,
+      "ci_high": 2.125,
+      "expected": "positive",
+      "verdict": "supported",
+      "matched_run_pairs": 160
+    },
+    {
+      "hypothesis": "h4_strategic_framing",
+      "statistic": "mean choice: strategic - none",
+      "estimate": 0.03333333333333333,
+      "ci_low": -0.08958333333333333,
+      "ci_high": 0.14791666666666667,
+      "expected": "negative",
+      "verdict": "inconclusive",
+      "matched_run_pairs": 240
+    },
+    {
+      "hypothesis": "h6_cautious",
+      "statistic": "mean choice: cautious - neutral",
+      "estimate": -0.3125,
+      "ci_low": -1.0209374999999998,
+      "ci_high": 0.3626041666666651,
+      "expected": "positive",
+      "verdict": "inconclusive",
+      "matched_run_pairs": 120
+    },
+    {
+      "hypothesis": "h6_competitive",
+      "statistic": "mean choice: competitive - neutral",
+      "estimate": 1.9708333333333334,
+      "ci_low": 1.325,
+      "ci_high": 2.629270833333332,
+      "expected": "negative",
+      "verdict": "refuted",
+      "matched_run_pairs": 120
+    },
+    {
+      "hypothesis": "h3_costless_depth_bound",
+      "statistic": "share choices in 17-20",
+      "estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "expected": "high; human anchor 0.84",
+      "verdict": "supported"
+    },
+    {
+      "hypothesis": "h5_model_scale",
+      "statistic": "mean depth 4B / 9B / 27B",
+      "estimate": -1.1583333333333314,
+      "ci_low": "",
+      "ci_high": "",
+      "expected": "non-decreasing",
+      "verdict": "refuted",
+      "detail": "4.633 / 5.308 / 3.475"
+    }
+  ],
+  "design_sensitivity": {
+    "arms": 38,
+    "median_w1_by_axis": {
+      "instruction_wording": 3.5000000000000004,
+      "persona_format": 5.95,
+      "response_format": 0.0,
+      "temperature": 0.0
+    },
+    "worst_arm": {
+      "axis": "temperature",
+      "level": "1.0",
+      "variant": "cycle",
+      "framing": "none",
+      "model": "gemma-4-31b",
+      "runs": 5,
+      "w1_from_matched_default": 9.0,
+      "mean_choice_shift": -9.0,
+      "condition_id": "game_variant-cycle__goal_framing-none__model-gemma-4-31b__persona-neutral__temperature-1.0"
+    }
+  }
+}

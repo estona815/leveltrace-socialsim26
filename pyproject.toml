@@ -1,0 +1,10 @@
+[project]
+name = "leveltrace-socsim26"
+version = "0.1.0"
+description = "Non-compensatory fidelity and fragility diagnostics for the Social Sim'26 shared task"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+[tool.ruff]
+line-length = 110
+

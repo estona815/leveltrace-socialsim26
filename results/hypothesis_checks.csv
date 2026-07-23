@@ -1,0 +1,8 @@
+hypothesis,statistic,estimate,ci_low,ci_high,expected,verdict,matched_run_pairs,detail
+h1_human_anchor,share choices in 17-19,0.0,0.0,0.0,high; human anchor 0.74,refuted,,
+h2_cycle_shift,mean choice: cycle - basic,1.55,1.012421875,2.125,positive,supported,160,
+h4_strategic_framing,mean choice: strategic - none,0.03333333333333333,-0.08958333333333333,0.14791666666666667,negative,inconclusive,240,
+h6_cautious,mean choice: cautious - neutral,-0.3125,-1.0209374999999998,0.3626041666666651,positive,inconclusive,120,
+h6_competitive,mean choice: competitive - neutral,1.9708333333333334,1.325,2.629270833333332,negative,refuted,120,
+h3_costless_depth_bound,share choices in 17-20,1.0,1.0,1.0,high; human anchor 0.84,supported,,
+h5_model_scale,mean depth 4B / 9B / 27B,-1.1583333333333314,,,non-decreasing,refuted,,4.633 / 5.308 / 3.475
